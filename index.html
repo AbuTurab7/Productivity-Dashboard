@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+      integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Nushu&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playwrite+ID:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruslan+Display&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Productivity Dashboard</title>
+  </head>
+  <body class="morning">
+    <main>
+      <section class="registration">
+        <div class="auth-card">
+          <h1>Create Account</h1>
+          <p>Productivity Dashboard</p>
+          <form id="registration-form" method="POST">
+            <div class="input-group">
+              <label for="reg-username">Choose a Username</label>
+              <input type="text" name="username" id="reg-username" required />
+            </div>
+            <div class="input-group">
+              <label for="reg-password">Password</label>
+              <input
+                type="password"
+                name="password"
+                id="reg-password"
+                required
+              />
+            </div>
+            <button type="submit" class="register-btn">Register</button>
+          </form>
+          <span
+            >Already have an account?<a href="#" id="login-here"
+              >Login here</a
+            ></span
+          >
+        </div>
+      </section>
+      <section class="login">
+        <div class="auth-card">
+          <h1>Welcome Back</h1>
+          <p>Login to Productivity Dashboard</p>
+          <form id="login-form" method="POST">
+            <div class="input-group">
+              <label for="login-username">Username</label>
+              <input type="text" name="username" id="login-username" required />
+            </div>
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                name="password"
+                id="login-password"
+                required
+              />
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+          </form>
+          <span
+            >Don't have an account?<a href="#" id="register-here"
+              >Register here</a
+            ></span
+          >
+        </div>
+      </section>
+      <section class="main-app">
+        <!-- Nav Bar for Mobile User -->
+        <div class="nav-bar glass-card ">
+          <div class="nav-logo">
+            <i class="fa-brands fa-slack"></i>
+            <div class="nav-title">
+              <h3>Productivity</h3>
+              <p>Dashboard</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-bars-staggered mob-menu"></i>
+        </div>
+        <!-- Aside -->
+        <section class="aside-container">
+          <aside class="glass-card">
+            <div class="aside-logo">
+              <i class="fa-brands fa-slack"></i>
+              <div class="aside-title">
+                <h3>Productivity</h3>
+                <p>Dashboard</p>
+              </div>
+            </div>
+            <nav class="nav-menu">
+              <a href="#" class="nav-item nav-item-active" data-item="dashboard"
+                ><i class="fa-regular fa-house"></i> Dashboard</a
+              >
+              <a href="#" class="nav-item" data-item="weather"
+                ><i class="fa-regular fa-cloud"></i> Weather</a
+              >
+              <a href="#" class="nav-item" data-item="motivation"
+                ><i class="fa-solid fa-book-open"></i> Motivation</a
+              >
+              <a href="#" class="nav-item" data-item="pomodoro"
+                ><i class="fa-regular fa-alarm-clock"></i> Pomodoro Timer</a
+              >
+              <a href="#" class="nav-item" data-item="goals"
+                ><i class="fa-regular fa-circle-check"></i> Daily Goals</a
+              >
+              <a href="#" class="nav-item" data-item="todo"
+                ><i class="fa-solid fa-list-check"></i> To-do List</a
+              >
+              <a href="#" class="nav-item" data-item="planner"
+                ><i class="fa-regular fa-calendar-days"></i> Daily Planner</a
+              >
+            </nav>
+            <div class="aside-btn-container">
+              <div class="logout glass-card">
+                <p>Logout</p>
+                <i class="fa-solid fa-right-from-bracket"></i>
+              </div>
+              <select name="mode" id="mode-select" class="glass-card">
+                <option value="auto">Auto</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </aside>
+        </section>
+        <!-- Dashboard -->
+        <section class="dashboard">
+          <!-- Header -->
+          <header>
+            <div class="dash-title">
+              <h1>Good Morning, <span id="user-info"></span></h1>
+              <p>Let's make today productive and amazing!</p>
+            </div>
+            <div class="date-time">
+              <p class="date"></p>
+              <p id="time"></p>
+            </div>
+          </header>
+          <!-- Cards -->
+          <div class="cards">
+            <!-- Weather Card Outside -->
+            <div class="primary-card glass-card" data-type="weather">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card" id="weather-logo-container">
+                  <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Weather</h1>
+                  <h1><span class="temp">31</span><sup>°C</sup></h1>
+                  <p class="desc">Partly Cloudy</p>
+                  <p class="city">Lucknow, IN</p>
+                </div>
+              </div>
+            </div>
+            <!-- Motivation Card Outside -->
+            <div class="primary-card glass-card" data-type="motivation">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card">
+                  <i class="fa-brands fa-think-peaks"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Motivation</h1>
+                  <p class="quote">
+                    The only way to do great work is to love what you do
+                  </p>
+                  <p>-<span class="author">Steve Jobs</span></p>
+                </div>
+              </div>
+            </div>
+            <!-- Pomodoro Card Outside -->
+            <div class="primary-card glass-card" data-type="pomodoro">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card">
+                  <i class="fa-solid fa-alarm-clock"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Timer</h1>
+                  <p class="session">Focus Session</p>
+                  <h1 class="timer">25:00</h1>
+                </div>
+              </div>
+              <div class="primary-card-bottom">
+                <div class="pomodoro-pause-btn-container">
+                  <button class="pause-btn glass-card">Pause</button>
+                  <button class="pomodoro-reset-btn glass-card">
+                    <i class="fa-solid fa-rotate"></i>
+                  </button>
+                </div>
+                <div class="pomodoro-start-btn-container">
+                  <button class="start-btn glass-card">Start</button>
+                </div>
+              </div>
+            </div>
+            <!-- Goals Card Outside -->
+            <div class="primary-card glass-card" data-type="goals">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Daily Goals</h1>
+                  <p id="goals-count">0 / 0 Completed</p>
+                </div>
+              </div>
+              <div class="primary-card-bottom">
+                <div class="progress-bar goals-progress-bar"></div>
+                <p class="goals-progress">0%</p>
+              </div>
+            </div>
+            <!-- Todo Card Outside -->
+            <div class="primary-card glass-card" data-type="todo">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card">
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Todo List</h1>
+                  <p class="total-tasks">0 Tasks</p>
+                  <p class="tasks-completed">0 Completed</p>
+                </div>
+              </div>
+              <div class="primary-card-bottom">
+                <div class="progress-bar todo-progress-bar"></div>
+                <p class="todo-progress">0%</p>
+              </div>
+            </div>
+            <!-- Planner Card Outside -->
+            <div class="primary-card glass-card" data-type="planner">
+              <div class="primary-card-top">
+                <div class="logo-container glass-card">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="text-container">
+                  <h1>Daily Planner</h1>
+                  <p class="total-events">0 Events</p>
+                  <p class="events-pending">0 Pending</p>
+                </div>
+              </div>
+              <div class="primary-card-bottom">
+                <div class="progress-bar planner-progress-bar"></div>
+                <p class="planner-progress">0%</p>
+              </div>
+            </div>
+            <!-- Summary Card -->
+            <div class="summary-card glass-card">
+              <h1>Today's Summary</h1>
+              <div class="summary-inside-cards">
+                <div class="summary-inside-card glass-card" data-type="todo">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <h1 id="summary-task-completed">0</h1>
+                  <p>Task Completed</p>
+                </div>
+                <div class="summary-inside-card glass-card" data-type="pomodoro">
+                  <i class="fa-solid fa-fire"></i>
+                  <h1 id="summary-focus-time">
+                    0
+                  </h1>
+                  <p>Focus Time</p>
+                </div>
+                <div class="summary-inside-card glass-card" data-type="goals">
+                  <i class="fa-solid fa-bullseye"></i>
+                  <h1 id="summary-goals-achived">0%</h1>
+                  <p>Goals Achived</p>
+                </div>
+                <div class="summary-inside-card glass-card" data-type="planner">
+                  <i class="fa-solid fa-calendar-days"></i>
+                  <h1 id="summary-event-planned">8</h1>
+                  <p>Event Planned</p>
+                </div>
+              </div>
+            </div>
+            <!-- Status Card -->
+            <div class="status-card glass-card">
+              <div class="status-card-text">
+                <h1>Keep Going!</h1>
+                <p>
+                  You are doing great today.Stay focussed and achived your
+                  goals!
+                </p>
+              </div>
+              <img src="./assets/boy.png" alt="boy" />
+            </div>
+          </div>
+          <!-- Main Cards (Individual) -->
+           <!-- Weather Card -->
+          <div class="weather-card-container">
+            <div class="weather-card glass-card">
+              <div class="weather-header">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Weather</h1>
+                <i class="fa-solid fa-rotate" id="refresh-weather"></i>
+              </div>
+              <div class="address-container">
+                <h1 class="city">Lucknow, IN</h1>
+                <p class="date"></p>
+              </div>
+              <div class="weather-temp-container">
+                <div class="weather-img-container">
+                  <img
+                    class="weather-img"
+                    src="./assets/clouds.png"
+                    alt="clouds"
+                  />
+                </div>
+                <div class="weather-text-container">
+                  <h1><span class="temp">31</span><sup>°C</sup></h1>
+                  <p class="desc">Partly Cloudy</p>
+                </div>
+              </div>
+              <div class="weather-data-cards">
+                <div class="weather-data-card">
+                  <i class="fa-solid fa-droplet"></i>
+                  <p>Humidity</p>
+                  <h1 class="humidity">60%</h1>
+                </div>
+                <div class="weather-data-card">
+                  <i class="fa-solid fa-wind"></i>
+                  <p>Wind</p>
+                  <h1 class="wind">14 km/h</h1>
+                </div>
+                <div class="weather-data-card">
+                  <i class="fa-solid fa-temperature-high"></i>
+                  <p>Feels like</p>
+                  <h1><span class="feels-like">35</span><sup>°C</sup></h1>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Motivation Card -->
+          <div class="motivation-card-container">
+            <div class="motivation-card glass-card">
+              <div class="motivation-top">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Motivation</h1>
+                <i class="fa-solid fa-rotate" id="previous-quote"></i>
+              </div>
+              <div class="motivation-body glass-card">
+                <i class="fa-brands fa-think-peaks"></i>
+                <h1 class="quote">
+                  The only way to do great work is to love what you do
+                </h1>
+                <p>-<span class="author">Steve Jobs</span></p>
+              </div>
+              <button class="new-quote-btn glass-card">New Quote</button>
+            </div>
+          </div>
+          <!-- Pomodoro Card -->
+          <div class="pomodoro-card-container">
+            <div class="pomodoro-card glass-card">
+              <div class="pomodoro-header">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Pomodoro Timer</h1>
+                <i class="fa-solid fa-rotate pomodoro-restart-btn"></i>
+              </div>
+              <div class="pomodoro-type-container">
+                <div class="type-pomodoro pomodoro-active-type">
+                  <p>Pomodoro</p>
+                </div>
+                <div class="type-break"><p>Break</p></div>
+              </div>
+              <div class="pomodoro-timer-container">
+                <div class="timer-progress-bar ">
+                  <h1 class="timer">25:00</h1>
+                  <p class="session">Focus Session</p>
+                </div>
+              </div>
+              <div class="pomodoro-pause-btn-container">
+                <button class="pause-btn glass-card">Pause</button>
+                <button class="pomodoro-reset-btn glass-card">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+              </div>
+              <div class="pomodoro-start-btn-container">
+                <button class="start-btn glass-card">Start</button>
+              </div>
+            </div>
+          </div>
+          <!-- Goals Card -->
+          <div class="goals-card-container">
+            <div class="goals-card glass-card">
+              <div class="goals-header">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Daily Goals</h1>
+                <i class="fa-solid fa-plus show-add-goal closed"></i>
+              </div>
+              <div class="add-goal-container">
+                <input
+                  type="text"
+                  required
+                  placeholder="Write your goal..."
+                  id="add-goal-input"
+                  class="glass-card"
+                />
+                <button class="add-goal-btn glass-card">Add Goal</button>
+              </div>
+              <div class="no-goals"><p>No Goals Available...</p></div>
+              <ul class="goals-list"></ul>
+              <div class="goals-progress-bar-container">
+                <div class="goal-progress-top">
+                  <p>Progress</p>
+                  <p class="goals-progress">0%</p>
+                </div>
+                <div class="progress-bar goals-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Todo Card -->
+          <div class="todo-card-container">
+            <div class="todo-card glass-card">
+              <div class="todo-header">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Todo List</h1>
+                <div class="task-filters">
+                  <i
+                    class="fa-solid fa-check completed-task-filter"
+                    data-filter="completed"
+                  ></i>
+                  <i
+                    class="fa-regular fa-star important-task-filter"
+                    data-filter="important"
+                  ></i>
+                  <i
+                    class="fa-solid fa-star important-task-filter-on"
+                    data-filter="all"
+                  ></i>
+                </div>
+              </div>
+              <div class="todo-input-section">
+                <input
+                  type="text"
+                  placeholder="Add a new task..."
+                  required
+                  id="todo-input"
+                  class="glass-card"
+                />
+                <button class="add-task-btn glass-card">Add Task</button>
+              </div>
+              <ul class="tasks-list"></ul>
+              <div class="tasks-progress-data">
+                <p class="task-pending">0 tasks remaining</p>
+                <p class="clear-completed-task">Clear Completed</p>
+              </div>
+            </div>
+          </div>
+          <!-- Planner Card -->
+          <div class="planner-card-container">
+            <div class="planner-card glass-card">
+              <div class="planner-header">
+                <i class="fa-solid fa-arrow-left card-close-btn"></i>
+                <h1>Daily Planner</h1>
+                <p class="date"></p>
+              </div>
+              <ul class="planner-list">
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
